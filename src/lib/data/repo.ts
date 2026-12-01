@@ -87,6 +87,10 @@ export async function getRepo(): Promise<Repo> {
     const { createSupabaseRepo } = await import("./supabase-repo");
     return createSupabaseRepo();
   }
+  if (process.env.VERCEL) {
+    // The mock store writes to local disk, which Vercel doesn't keep. Fail loudly.
+    throw new Error("Supabase is not configured: set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in Vercel.");
+  }
   const { createMockRepo } = await import("./mock-repo");
   return createMockRepo();
 }
