@@ -13,8 +13,13 @@ const ITEMS = [
   { href: "/profile", label: "Profile", icon: UserRound },
 ];
 
+/** Reads the URL, so it must sit inside <Suspense> (dynamic routes under Cache Components). */
 export function Nav() {
-  const path = usePathname();
+  return <NavView path={usePathname()} />;
+}
+
+/** Same nav with no active tab; shown for a moment before the URL is known. */
+export function NavView({ path }: { path: string }) {
   const active = (href: string) => path === href || path.startsWith(href + "/");
   return (
     <>

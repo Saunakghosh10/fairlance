@@ -104,7 +104,8 @@ const daysFromNow = (n: number) => {
 };
 const thisMonthDay = (day: number) => {
   const d = new Date();
-  return iso(new Date(d.getFullYear(), d.getMonth(), Math.min(day, 28)));
+  // capped at today so seeded costs are never in the future (early in a month)
+  return iso(new Date(d.getFullYear(), d.getMonth(), Math.min(day, d.getDate())));
 };
 
 function newStudio(userId: string, studioName: string): Studio {
