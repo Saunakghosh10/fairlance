@@ -45,7 +45,7 @@ for (const [engine, dev] of runs) {
   await p.locator('a:has-text("Open")').first().waitFor({ timeout: 15000 });
 
   await p.goto(`${BASE}/dashboard`, { waitUntil: "networkidle" });
-  const kpis = (await p.locator("dd:visible").allInnerTexts()).slice(0, 4).join(" | ");
+  const kpis = (await p.locator("p.tabular-nums:visible").allInnerTexts()).slice(0, 4).join(" | ");
 
   const overflow = [];
   for (const r of ["/dashboard", "/projects", "/gear", "/more", "/profile"]) {
