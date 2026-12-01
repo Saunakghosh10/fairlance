@@ -1,7 +1,7 @@
 import "server-only";
 import { createClient } from "../supabase/server";
 import type { Repo } from "./repo";
-import type { CatalogItem, GearAsset, Project, ProfitSummary, Studio } from "../types";
+import type { CatalogItem, ComingSoonFeature, GearAsset, Project, ProfitSummary, Studio } from "../types";
 
 const num = (v: unknown) => (v == null ? 0 : Number(v));
 
@@ -178,7 +178,12 @@ export async function createSupabaseRepo(): Promise<Repo> {
     },
 
     async logFeatureInterest(feature) {
-      await sb.from("feature_interest").insert({ feature });
+      check(await sb.from("feature_interest").insert({ feature }));
+    },
+
+    async listFeatureInterest() {
+      const rows = check(await sb.from("feature_interest").select("feature")) as { feature: ComingSoonFeature }[] | null;
+      return [...new Set((rows ?? []).map((r) => r.feature))];
     },
   };
 }

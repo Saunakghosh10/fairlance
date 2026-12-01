@@ -77,6 +77,7 @@ export interface Repo {
   addRepair(gearId: string, input: { repair_date: string; cost: number; note?: string }): Promise<void>;
 
   logFeatureInterest(feature: ComingSoonFeature): Promise<void>;
+  listFeatureInterest(): Promise<ComingSoonFeature[]>;
 }
 
 export const isSupabaseConfigured = () =>

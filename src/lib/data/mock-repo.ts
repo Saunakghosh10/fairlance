@@ -178,7 +178,7 @@ function seed(): DB {
   const T = (project_id: string, names: string[], done: number) =>
     names.forEach((task_name, i) =>
       db.project_tasks.push({ id: randomUUID(), project_id, user_id: uid, task_name, is_completed: i < done, created_at: now }),
-    );
+    ) ?? syncProgress(db, project_id); // the DB trigger does this in Supabase
   T(wedding, ["Back up all cards", "Cull 3,200 photos", "Colour grade highlights", "Edit 60-second reel", "Deliver full gallery", "Print album"], 3);
   T(brand, ["Retouch 40 hero shots", "Export web sizes", "Send final link"], 3);
   T(event, ["Back up cards", "Pick 150 best", "Edit and deliver"], 1);
@@ -470,6 +470,10 @@ export async function createMockRepo(): Promise<Repo> {
 
     async logFeatureInterest(feature) {
       mutate((db) => db.feature_interest.push({ id: randomUUID(), user_id: me(), feature, created_at: new Date().toISOString() }));
+    },
+
+    async listFeatureInterest() {
+      return [...new Set(mine(load().feature_interest).map((r) => r.feature))];
     },
   };
 }

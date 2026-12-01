@@ -29,5 +29,7 @@ export async function notifyMeAction(feature: string): Promise<MoreState> {
   const { repo } = await requireUser();
   if (!(COMING_SOON_FEATURES as readonly string[]).includes(feature)) return { error: "Unknown feature." };
   try { await repo.logFeatureInterest(feature as ComingSoonFeature); } catch { return { error: "Couldn't save. Try again." }; }
+  revalidatePath("/more");
+  revalidatePath("/dashboard");
   return { ok: true };
 }

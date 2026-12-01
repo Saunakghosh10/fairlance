@@ -19,6 +19,11 @@ async function OverheadsCard() {
   return <Overheads items={await repo.listOverheads()} />;
 }
 
+async function ComingSoonCard() {
+  const { repo } = await requireUser();
+  return <ComingSoon picked={await repo.listFeatureInterest()} />;
+}
+
 export default function MorePage() {
   return (
     <>
@@ -28,7 +33,7 @@ export default function MorePage() {
           <Suspense fallback={<div className="h-40" />}><OverheadsCard /></Suspense>
         </Card>
         <Card title="Coming soon" sub="Tap the ones you'd use. It helps us decide what to build next.">
-          <ComingSoon />
+          <Suspense fallback={<div className="h-40" />}><ComingSoonCard /></Suspense>
         </Card>
       </div>
     </>
