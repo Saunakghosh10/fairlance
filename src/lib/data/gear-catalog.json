@@ -1,0 +1,466 @@
+[
+{
+"category": "Camera",
+"standard_name": "Sony Alpha 7 IV"
+},
+{
+"category": "Camera",
+"standard_name": "Sony Alpha 7S III"
+},
+{
+"category": "Camera",
+"standard_name": "Sony Alpha 7R V"
+},
+{
+"category": "Camera",
+"standard_name": "Sony Alpha 7C II"
+},
+{
+"category": "Camera",
+"standard_name": "Sony Alpha 1"
+},
+{
+"category": "Camera",
+"standard_name": "Sony FX3"
+},
+{
+"category": "Camera",
+"standard_name": "Sony FX30"
+},
+{
+"category": "Camera",
+"standard_name": "Sony ZV-E10 II"
+},
+{
+"category": "Camera",
+"standard_name": "Canon EOS R5"
+},
+{
+"category": "Camera",
+"standard_name": "Canon EOS R5 Mark II"
+},
+{
+"category": "Camera",
+"standard_name": "Canon EOS R6 Mark II"
+},
+{
+"category": "Camera",
+"standard_name": "Canon EOS R8"
+},
+{
+"category": "Camera",
+"standard_name": "Canon EOS R3"
+},
+{
+"category": "Camera",
+"standard_name": "Canon EOS 5D Mark IV"
+},
+{
+"category": "Camera",
+"standard_name": "Canon EOS 90D"
+},
+{
+"category": "Camera",
+"standard_name": "Nikon Z6 III"
+},
+{
+"category": "Camera",
+"standard_name": "Nikon Z8"
+},
+{
+"category": "Camera",
+"standard_name": "Nikon Z9"
+},
+{
+"category": "Camera",
+"standard_name": "Nikon Z5"
+},
+{
+"category": "Camera",
+"standard_name": "Nikon D850"
+},
+{
+"category": "Camera",
+"standard_name": "Nikon D750"
+},
+{
+"category": "Camera",
+"standard_name": "Fujifilm X-T5"
+},
+{
+"category": "Camera",
+"standard_name": "Fujifilm X-H2S"
+},
+{
+"category": "Camera",
+"standard_name": "Fujifilm X-S20"
+},
+{
+"category": "Camera",
+"standard_name": "Fujifilm GFX 100S II"
+},
+{
+"category": "Camera",
+"standard_name": "Panasonic Lumix S5 II"
+},
+{
+"category": "Camera",
+"standard_name": "Panasonic Lumix GH6"
+},
+{
+"category": "Camera",
+"standard_name": "Blackmagic Pocket Cinema Camera 6K Pro"
+},
+{
+"category": "Lens",
+"standard_name": "Sony FE 24-70mm F2.8 GM II"
+},
+{
+"category": "Lens",
+"standard_name": "Sony FE 70-200mm F2.8 GM OSS II"
+},
+{
+"category": "Lens",
+"standard_name": "Sony FE 85mm F1.4 GM II"
+},
+{
+"category": "Lens",
+"standard_name": "Sony FE 50mm F1.2 GM"
+},
+{
+"category": "Lens",
+"standard_name": "Sony FE 35mm F1.4 GM"
+},
+{
+"category": "Lens",
+"standard_name": "Sony FE 16-35mm F2.8 GM II"
+},
+{
+"category": "Lens",
+"standard_name": "Canon RF 24-70mm F2.8L IS USM"
+},
+{
+"category": "Lens",
+"standard_name": "Canon RF 70-200mm F2.8L IS USM"
+},
+{
+"category": "Lens",
+"standard_name": "Canon RF 85mm F1.2L USM"
+},
+{
+"category": "Lens",
+"standard_name": "Canon RF 50mm F1.8 STM"
+},
+{
+"category": "Lens",
+"standard_name": "Canon RF 28-70mm F2L USM"
+},
+{
+"category": "Lens",
+"standard_name": "Canon EF 24-70mm f/2.8L II USM"
+},
+{
+"category": "Lens",
+"standard_name": "Canon EF 70-200mm f/2.8L IS III USM"
+},
+{
+"category": "Lens",
+"standard_name": "Nikon Z 24-70mm f/2.8 S"
+},
+{
+"category": "Lens",
+"standard_name": "Nikon Z 70-200mm f/2.8 VR S"
+},
+{
+"category": "Lens",
+"standard_name": "Nikon Z 85mm f/1.8 S"
+},
+{
+"category": "Lens",
+"standard_name": "Nikon Z 50mm f/1.8 S"
+},
+{
+"category": "Lens",
+"standard_name": "Sigma 24-70mm F2.8 DG DN Art"
+},
+{
+"category": "Lens",
+"standard_name": "Sigma 35mm F1.4 DG DN Art"
+},
+{
+"category": "Lens",
+"standard_name": "Sigma 85mm F1.4 DG DN Art"
+},
+{
+"category": "Lens",
+"standard_name": "Sigma 105mm F2.8 DG DN Macro Art"
+},
+{
+"category": "Lens",
+"standard_name": "Tamron 28-75mm F2.8 Di III VXD G2"
+},
+{
+"category": "Lens",
+"standard_name": "Tamron 70-180mm F2.8 Di III VXD G2"
+},
+{
+"category": "Lens",
+"standard_name": "Fujifilm XF 56mm F1.2 R WR"
+},
+{
+"category": "Lens",
+"standard_name": "Fujifilm XF 16-55mm F2.8 R LM WR"
+},
+{
+"category": "Lens",
+"standard_name": "Samyang AF 35mm F1.4 FE II"
+},
+{
+"category": "Lens",
+"standard_name": "Viltrox AF 75mm F1.2 Pro"
+},
+{
+"category": "Drone",
+"standard_name": "DJI Mavic 3 Pro"
+},
+{
+"category": "Drone",
+"standard_name": "DJI Mavic 3 Classic"
+},
+{
+"category": "Drone",
+"standard_name": "DJI Air 3S"
+},
+{
+"category": "Drone",
+"standard_name": "DJI Air 3"
+},
+{
+"category": "Drone",
+"standard_name": "DJI Mini 4 Pro"
+},
+{
+"category": "Drone",
+"standard_name": "DJI Mini 3 Pro"
+},
+{
+"category": "Drone",
+"standard_name": "DJI Avata 2"
+},
+{
+"category": "Drone",
+"standard_name": "DJI Inspire 3"
+},
+{
+"category": "Lights",
+"standard_name": "Godox AD200 Pro II"
+},
+{
+"category": "Lights",
+"standard_name": "Godox AD600 Pro II"
+},
+{
+"category": "Lights",
+"standard_name": "Godox V1 Pro"
+},
+{
+"category": "Lights",
+"standard_name": "Godox V860 III"
+},
+{
+"category": "Lights",
+"standard_name": "Godox SL60W II"
+},
+{
+"category": "Lights",
+"standard_name": "Godox ML60 II Bi"
+},
+{
+"category": "Lights",
+"standard_name": "Aputure Amaran 200x S"
+},
+{
+"category": "Lights",
+"standard_name": "Aputure Amaran 100d S"
+},
+{
+"category": "Lights",
+"standard_name": "Aputure LS 600d Pro"
+},
+{
+"category": "Lights",
+"standard_name": "Nanlite Forza 60B"
+},
+{
+"category": "Lights",
+"standard_name": "Profoto A10"
+},
+{
+"category": "Lights",
+"standard_name": "Profoto B10X Plus"
+},
+{
+"category": "Lights",
+"standard_name": "Neewer 660 LED Panel"
+},
+{
+"category": "Lights",
+"standard_name": "Elinchrom ELB 500 TTL"
+},
+{
+"category": "Gimbals",
+"standard_name": "DJI RS 4 Pro"
+},
+{
+"category": "Gimbals",
+"standard_name": "DJI RS 4"
+},
+{
+"category": "Gimbals",
+"standard_name": "DJI RS 3 Mini"
+},
+{
+"category": "Gimbals",
+"standard_name": "DJI RS 4 Mini"
+},
+{
+"category": "Gimbals",
+"standard_name": "DJI Osmo Mobile 7P"
+},
+{
+"category": "Gimbals",
+"standard_name": "Zhiyun Crane 4"
+},
+{
+"category": "Gimbals",
+"standard_name": "Zhiyun Weebill 3S"
+},
+{
+"category": "Gimbals",
+"standard_name": "Zhiyun Smooth 5S"
+},
+{
+"category": "Gimbals",
+"standard_name": "Moza AirCross 3"
+},
+{
+"category": "Gimbals",
+"standard_name": "FeiyuTech Scorp 2"
+},
+{
+"category": "Action Camera",
+"standard_name": "GoPro HERO13 Black"
+},
+{
+"category": "Action Camera",
+"standard_name": "GoPro HERO12 Black"
+},
+{
+"category": "Action Camera",
+"standard_name": "GoPro MAX"
+},
+{
+"category": "Action Camera",
+"standard_name": "DJI Osmo Action 5 Pro"
+},
+{
+"category": "Action Camera",
+"standard_name": "DJI Osmo Action 4"
+},
+{
+"category": "Action Camera",
+"standard_name": "DJI Osmo Pocket 3"
+},
+{
+"category": "Action Camera",
+"standard_name": "Insta360 X4"
+},
+{
+"category": "Action Camera",
+"standard_name": "Insta360 Ace Pro 2"
+},
+{
+"category": "Action Camera",
+"standard_name": "Insta360 GO 3S"
+},
+{
+"category": "Other Items",
+"standard_name": "Manfrotto 055 Tripod"
+},
+{
+"category": "Other Items",
+"standard_name": "Manfrotto Befree Advanced Tripod"
+},
+{
+"category": "Other Items",
+"standard_name": "Peak Design Travel Tripod"
+},
+{
+"category": "Other Items",
+"standard_name": "SmallRig Camera Cage"
+},
+{
+"category": "Other Items",
+"standard_name": "Rode Wireless PRO"
+},
+{
+"category": "Other Items",
+"standard_name": "Rode VideoMic NTG"
+},
+{
+"category": "Other Items",
+"standard_name": "DJI Mic 2"
+},
+{
+"category": "Other Items",
+"standard_name": "Sennheiser MKE 600"
+},
+{
+"category": "Other Items",
+"standard_name": "Zoom H6 Recorder"
+},
+{
+"category": "Other Items",
+"standard_name": "Atomos Ninja V"
+},
+{
+"category": "Other Items",
+"standard_name": "Hollyland Lark M2"
+},
+{
+"category": "Other Items",
+"standard_name": "Hollyland Mars 400S Pro"
+},
+{
+"category": "Other Items",
+"standard_name": "SanDisk Extreme PRO 128GB SD"
+},
+{
+"category": "Other Items",
+"standard_name": "Sony CFexpress Type A 160GB"
+},
+{
+"category": "Other Items",
+"standard_name": "Lowepro ProTactic 450 AW II"
+},
+{
+"category": "Other Items",
+"standard_name": "Peak Design Everyday Backpack 30L"
+},
+{
+"category": "Other Items",
+"standard_name": "Westcott Rapid Box Octa"
+},
+{
+"category": "Other Items",
+"standard_name": "Neewer Softbox Kit"
+},
+{
+"category": "Other Items",
+"standard_name": "Elinchrom Rotalux Octabox 100cm"
+},
+{
+"category": "Other Items",
+"standard_name": "Godox X2T Trigger"
+}
+]
