@@ -40,14 +40,17 @@ const projUrl = p.url();
 const stat = async (label) => rupees(await p.locator("dt", { hasText: new RegExp(`^${label}$`) }).locator("xpath=following-sibling::dd").innerText());
 const due0 = await stat("Due");
 const got0 = await stat("Received");
-await p.fill('input[name="amount"] >> nth=0', "25000");
+// The demo account keeps every run's payments, so pay a small amount the balance can still take.
+const pay = Math.min(5000, due0);
+if (pay <= 0) throw new Error("Sharma wedding is fully paid. Reset the demo data: rm .data/mock-db.json");
+await p.fill('input[name="amount"] >> nth=0', String(pay));
 await p.click('button:has-text("Record")');
 await p.waitForTimeout(1500);
 await p.goto(projUrl, { waitUntil: "networkidle" });
-expect("project Received +25,000", (await stat("Received")) - got0, 25000);
-expect("project Due -25,000", due0 - (await stat("Due")), 25000);
+expect(`project Received +${pay}`, (await stat("Received")) - got0, pay);
+expect(`project Due -${pay}`, due0 - (await stat("Due")), pay);
 const d1 = await dash();
-expect("dashboard Received so far +25,000", d1.recv - d0.recv, 25000);
+expect(`dashboard Received so far +${pay}`, d1.recv - d0.recv, pay);
 expect("net profit unchanged by a payment (profit counts the deal, not cash)", d1.net, d0.net);
 
 // 2. repair
@@ -55,9 +58,10 @@ await p.goto(`${BASE}/gear`, { waitUntil: "networkidle" });
 await p.locator('a[href^="/gear/"]:not([href="/gear/new"])').first().click();
 await p.waitForURL(/\/gear\/[0-9a-f-]{36}$/);
 await p.fill('input[name="cost"]', "3500");
-await p.fill('input[name="note"]', "Lens mount repair");
+const repairNote = `Lens mount repair ${Date.now().toString(36)}`; // unique per run, the demo account keeps old rows
+await p.fill('input[name="note"]', repairNote);
 await p.click('button:has-text("Add repair")');
-await p.locator("text=Lens mount repair").waitFor({ timeout: 8000 });
+await p.locator(`text=${repairNote}`).waitFor({ timeout: 8000 });
 const d2 = await dash();
 expect("net profit -3,500 after repair", d1.net - d2.net, 3500);
 

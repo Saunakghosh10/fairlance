@@ -1,4 +1,5 @@
 "use server";
+import { todayISO } from "@/lib/format";
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -19,7 +20,7 @@ export async function addGearAction(_p: GearState, f: FormData): Promise<GearSta
   if (!GEAR_CATEGORIES.includes(category)) errs.category = "Pick a category.";
   if (name.length < 2) errs.name = "Enter the model name.";
   if (!Number.isFinite(price) || price < 0) errs.purchase_price = "Enter the price you paid.";
-  if (date && (!ISO.test(date) || date > new Date().toISOString().slice(0, 10))) errs.purchase_date = "Pick a date that isn't in the future.";
+  if (date && (!ISO.test(date) || date > todayISO())) errs.purchase_date = "Pick a date that isn't in the future.";
   if (!Number.isInteger(life) || life < 1 || life > 240) errs.useful_life_months = "Between 1 and 240 months.";
   if (Object.keys(errs).length) return { error: "Fix the marked fields.", fieldErrors: errs };
   let id: string;
@@ -34,7 +35,7 @@ export async function addGearAction(_p: GearState, f: FormData): Promise<GearSta
 
 export async function setVacantDatesAction(gearId: string, dates: string[]): Promise<GearState> {
   const { repo } = await requireUser();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayISO();
   const clean = [...new Set(dates)].filter((d) => ISO.test(d) && d >= today).slice(0, 120);
   try {
     await repo.setVacantDates(gearId, clean);
@@ -51,7 +52,7 @@ export async function addRepairAction(gearId: string, _p: GearState, f: FormData
   const repair_date = String(f.get("repair_date") ?? "");
   const note = String(f.get("note") ?? "").trim().slice(0, 200) || undefined;
   if (!(cost > 0)) return { error: "Enter what the repair cost.", fieldErrors: { cost: "Enter what the repair cost." } };
-  if (!ISO.test(repair_date) || repair_date > new Date().toISOString().slice(0, 10))
+  if (!ISO.test(repair_date) || repair_date > todayISO())
     return { error: "Pick the repair date.", fieldErrors: { repair_date: "Pick a date that isn't in the future." } };
   try {
     await repo.addRepair(gearId, { repair_date, cost, note });

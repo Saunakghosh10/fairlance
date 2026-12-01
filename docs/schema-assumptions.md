@@ -37,3 +37,8 @@ If a name differs (for example `amount` vs `cost`), change it in `src/lib/data/s
 3. Does a signup trigger already exist? If yes, merge the slug logic into it instead of adding a second one.
 4. Public `invoices` bucket: anyone with the link can open a PDF. File names hold a random project UUID, so links
    can't be guessed. That's fine for WhatsApp sharing, but signed URLs would be safer once there's time.
+5. **Time zone of "this month".** The view uses `current_date`, which is UTC on Supabase. From 12:00 to 5:30 AM IST
+   on the 1st of a month, the dashboard would still show the previous month. The app itself now treats "today"
+   as the date in India (`todayISO()` in `src/lib/format.ts`), and the mock store does the same. Suggested fix in
+   the view: replace `current_date` with `(now() at time zone 'Asia/Kolkata')::date`. Not applied here because
+   the view is Sayan's.

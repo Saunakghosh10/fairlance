@@ -1,4 +1,5 @@
 "use server";
+import { todayISO } from "@/lib/format";
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -77,7 +78,7 @@ export async function addExpenseAction(id: string, _p: FormState, f: FormData): 
   const errs: Record<string, string> = {};
   if (description.length < 2) errs.description = "What was it for?";
   if (!Number.isFinite(amount) || amount <= 0) errs.amount = "Enter the amount.";
-  if (!ISO.test(date) || date > new Date().toISOString().slice(0, 10)) errs.expense_date = "Pick a date that isn't in the future.";
+  if (!ISO.test(date) || date > todayISO()) errs.expense_date = "Pick a date that isn't in the future.";
   if (Object.keys(errs).length) return { error: "Fix the marked fields.", fieldErrors: errs };
   try { await repo.addExpense(id, description, amount, date); } catch (e) { return fail(e, "Couldn't add the expense."); }
   refresh(id);

@@ -9,7 +9,8 @@ export function formatDate(iso: string | null, opts: Intl.DateTimeFormatOptions 
   return new Date(iso.length === 10 ? iso + "T00:00:00" : iso).toLocaleDateString("en-IN", opts);
 }
 
-export const todayISO = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
+// Fairlance users are in India, so "today" is always the date in India (IST), whatever
+// the server clock says. Vercel runs in UTC, which is 5h30m behind: using the server
+// date would reject "today" as a future date between midnight and 5:30 AM IST.
+const istDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" });
+export const todayISO = (now = new Date()) => istDate.format(now); // YYYY-MM-DD

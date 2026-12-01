@@ -1,13 +1,16 @@
 // Mirrors the SQL view public.current_month_profit_summary so the mock layer
 // shows the same numbers the real database would. Keep the two in sync.
+import { todayISO } from "../format";
 import type { GearAsset, GearRepair, Project, ProjectExpense, ProfitSummary, RecurringOverhead } from "../types";
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
+// "This month" is the month in India (see todayISO).
 export function monthBounds(now = new Date()) {
-  const start = new Date(Date.UTC(now.getFullYear(), now.getMonth(), 1));
-  const end = new Date(Date.UTC(now.getFullYear(), now.getMonth() + 1, 1));
+  const [y, m] = todayISO(now).split("-").map(Number);
+  const start = new Date(Date.UTC(y, m - 1, 1));
+  const end = new Date(Date.UTC(y, m, 1));
   return { start: iso(start), end: iso(end) };
 }
 
