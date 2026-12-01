@@ -18,6 +18,10 @@ export const brand = {
   /** Height of the illustration in the navy header, px. */
   authIllustrationHeight: 132,
 
+  /** Square app icon for the phone home screen (SVG or PNG, at least 512x512, no text).
+   *  After changing it, run `node scripts/make-icons.mjs` to rebuild the PNGs. */
+  appIcon: null as string | null, // e.g. "/brand/app-icon.svg"
+
   /** Canva header gradient. Change only if the final screens use different colours. */
   gradientFrom: "#0a0f6e",
   gradientTo: "#1e258f",

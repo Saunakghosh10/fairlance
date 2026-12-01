@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f6e">
+<title>No connection · Fairlance</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #13152b; background: #f4f5f8; -webkit-font-smoothing: antialiased; }
+  header { background: linear-gradient(160deg, #0a0f6e, #1e258f); color: #fff; padding: calc(24px + env(safe-area-inset-top)) 24px 56px; }
+  header span { font-size: 19px; font-weight: 600; }
+  main { flex: 1; margin-top: -28px; background: #fff; border-radius: 28px 28px 0 0; padding: 32px 24px calc(32px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 24px; line-height: 1.25; font-weight: 600; margin: 0 0 8px; text-wrap: balance; }
+  p { margin: 0 0 24px; color: #4b4f6b; text-wrap: pretty; }
+  button { height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: #0a0f6e; color: #fff; font: inherit; font-weight: 500; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #1e258f; outline-offset: 2px; }
+  button:active { transform: scale(0.96); }
+</style>
+</head>
+<body>
+<header><span>fairlance</span></header>
+<main>
+  <h1>You're offline</h1>
+  <p>Fairlance needs the internet to show your projects and money. Nothing you saved is lost. Check your connection and try again.</p>
+  <button type="button" onclick="location.reload()">Try again</button>
+</main>
+</body>
+</html>
