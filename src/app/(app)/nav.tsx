@@ -24,7 +24,7 @@ export function NavView({ path }: { path: string }) {
   return (
     <>
       {/* phone: bottom tab bar */}
-      <nav aria-label="Main" className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 backdrop-blur md:hidden">
+      <nav aria-label="Main" className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface md:hidden">
         <ul className="mx-auto grid max-w-md grid-cols-5">
           {ITEMS.map(({ href, label, icon: Icon }) => (
             <li key={href}>
