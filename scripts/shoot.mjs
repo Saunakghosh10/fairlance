@@ -14,9 +14,15 @@ for (const [tag, engine, dev] of targets) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  if (process.env.LOGIN) {
+    await page.goto(base + "/sign-in", { waitUntil: "networkidle" });
+    await page.fill('input[name="email"]', "demo@fairlance.in");
+    await page.fill('input[name="password"]', "fairlance123");
+    await Promise.all([page.waitForURL("**/dashboard**", { timeout: 15000 }).catch(() => {}), page.click('button[aria-label="Sign in"]')]);
+  }
   await page.goto(base + route, { waitUntil: "networkidle" });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-  await page.screenshot({ path: `.data/screenshots/${name}-${tag}.png`, fullPage: true });
+  await page.screenshot({ path: `.data/screenshots/${name}-${tag}.png`, fullPage: true, caret: "initial" });
   console.log(tag, "overflowX:", overflow, errors.length ? "ERRORS: " + errors.join(" | ") : "no console errors");
   await browser.close();
 }
