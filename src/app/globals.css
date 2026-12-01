@@ -17,7 +17,7 @@
   --color-surface: #ffffff;
   --color-ink: #13152b;
   --color-ink-2: #4a4e66;
-  --color-ink-3: #7b8098;
+  --color-ink-3: #60657d; /* 5.6:1 on white, 5.2:1 on canvas */
   --color-line: rgb(19 21 43 / 0.09);
   --color-line-strong: rgb(19 21 43 / 0.16);
 

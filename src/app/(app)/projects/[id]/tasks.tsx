@@ -57,7 +57,7 @@ export function Tasks({ projectId, tasks }: { projectId: string; tasks: ProjectT
       >
         <Plus className="size-[18px] text-ink-3" strokeWidth={1.75} aria-hidden />
         <input ref={input} name="task_name" maxLength={200} placeholder="Add a task, like Edit teaser" aria-label="New task" className="h-full flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-ink-3" />
-        <button type="submit" disabled={adding} className="text-sm font-medium text-navy-800 disabled:opacity-50">Add</button>
+        <button type="submit" disabled={adding} className="-mr-2 h-10 rounded-[var(--radius-control)] px-3 text-sm font-medium text-navy-800 transition-colors duration-150 hover:bg-navy-50 disabled:opacity-50">Add</button>
       </form>
       {state.error && <p role="alert" className="mt-1 text-sm text-loss">{state.error}</p>}
     </div>

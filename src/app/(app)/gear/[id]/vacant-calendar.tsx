@@ -38,7 +38,7 @@ export function VacantCalendar({ gearId, initial, today }: { gearId: string; ini
           <ChevronRight className="size-5" aria-hidden />
         </button>
       </div>
-      <div className="grid grid-cols-7 gap-1 text-center" role="grid">
+      <div className="grid grid-cols-7 gap-1 text-center">
         {DOW.map((d, i) => <span key={i} className="pb-1 text-xs text-ink-3" aria-hidden>{d}</span>)}
         {days.map((d, i) => {
           if (!d) return <span key={i} />;

@@ -78,6 +78,7 @@ export function ProfileForm({ studio }: { studio: Studio }) {
             name="avatar"
             accept="image/png,image/jpeg,image/webp"
             className="sr-only"
+            aria-label="Studio logo"
             tabIndex={-1}
             onChange={(e) => {
               const f = e.target.files?.[0];
