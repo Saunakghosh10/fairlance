@@ -30,6 +30,27 @@ If a name differs (for example `amount` vs `cost`), change it in `src/lib/data/s
 - **handle_new_user trigger:** creates the studio row on signup with slug = cleaned studio name + "-" + first 6 chars of user_id.
 - **Storage:** public `avatars` and `invoices` buckets; users can only write inside their own `{user_id}/` folder.
 
+## Checking RLS (no Docker)
+
+`bash scripts/rls-check.sh` starts a throwaway Postgres in a temp folder, adds Supabase stand-ins
+(`scripts/supabase-stubs.sql`: `anon` / `authenticated` roles, `auth.uid()` reading `request.jwt.claims`
+like Supabase does, storage tables), applies every file in `supabase/migrations` (schema + gear_catalog seed),
+then runs `scripts/rls-check.sql`. It needs `initdb`, `pg_ctl` and `psql` (`brew install postgresql`)
+and never connects to a real database. The temp database is deleted at the end.
+
+It prints one PASS/FAIL line per check and exits 1 on any FAIL:
+- For every user-owned table (studios, projects, project_expenses, recurring_overheads, gear_assets,
+  gear_repairs, gear_availability, project_tasks, feature_interest): A reads own rows (so the test isn't empty),
+  and B can't select, insert-as-A, update or delete A's rows.
+- B can't hang own rows on A's project or gear, can't move own rows onto A's, can't record a payment on A's
+  project, and can't change own slug or KYC status.
+- B can't see A in `current_month_profit_summary`.
+- anon can read `gear_catalog` and nothing else. The script also scans every public table, so a new table without RLS shows up as a FAIL.
+- RLS is on for every public table, and A's rows are byte-for-byte unchanged at the end.
+
+Each attempt runs in a rolled-back subtransaction, so checks don't affect each other.
+To try it on Sayan's real schema, replace the baseline migration with his SQL and run it again.
+
 ## Open questions for Sayan
 
 1. Is `balance_due` a generated column? The app never writes it.

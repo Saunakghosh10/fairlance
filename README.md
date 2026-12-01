@@ -22,6 +22,7 @@ Demo login in mock mode: `demo@fairlance.in` / `fairlance123`. Mock data lives i
 | `src/app/(app)` | Dashboard, Projects, Gear, More, Profile |
 | `src/lib/pdf` | Invoice/quotation PDF (pdf-lib); `PDF_SERVICE_URL` switches to Sayan's FastAPI service |
 | `supabase/migrations` | Baseline copy of Sayan's schema + v1 additions |
+| `scripts/rls-check.sh` | RLS proof on a throwaway local Postgres, no Docker (`bash scripts/rls-check.sh`); see `docs/schema-assumptions.md` |
 | `scripts/shoot.mjs` | Phone and desktop screenshots with Playwright (`LOGIN=1 node scripts/shoot.mjs /dashboard dash`) |
 | `docs/` | Schema assumptions, FastAPI change, Vercel deploy steps |
 
