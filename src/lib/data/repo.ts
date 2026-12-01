@@ -93,6 +93,10 @@ export async function getRepo(): Promise<Repo> {
 
 /** Repo + signed-in user, or redirect to sign-in. Use in every protected page/action. */
 export async function requireUser() {
+  // Signed-in pages are always per-request (they read the session and "today"),
+  // so tell Cache Components up front instead of tripping on new Date() later.
+  const { connection } = await import("next/server");
+  await connection();
   const repo = await getRepo();
   const user = await repo.getUser();
   if (!user) {
