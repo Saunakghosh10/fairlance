@@ -44,7 +44,7 @@ async function Dashboard() {
   const margin = s.gross_revenue > 0 ? s.true_net_profit / s.gross_revenue : null;
   const due = projects.reduce((t, p) => t + Math.max(p.balance_due, 0), 0);
   const upcoming = projects
-    .filter((p) => p.deliverable_status !== "Album Delivered")
+    .filter((p) => p.deliverable_status !== "All Delivered")
     .sort((a, b) => (a.deadline ?? "9999").localeCompare(b.deadline ?? "9999"))
     .slice(0, 3);
   const loss = s.true_net_profit < 0;

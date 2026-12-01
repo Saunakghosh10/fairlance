@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // The PDF fonts are read from disk at runtime; ship them with the function.
+  outputFileTracingIncludes: { "/api/projects/[id]/document": ["./src/lib/pdf/fonts/*.ttf"] },
   experimental: { serverActions: { bodySizeLimit: "3mb" } },
   partialPrefetching: true,
   turbopack: {

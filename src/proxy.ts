@@ -27,6 +27,9 @@ export async function proxy(request: NextRequest) {
     signedIn = request.cookies.has("fl_mock_session");
   }
 
+  if (!signedIn && !isPublic && request.nextUrl.pathname.startsWith("/api/")) {
+    return NextResponse.json({ error: "Sign in first." }, { status: 401 });
+  }
   if (!signedIn && !isPublic) {
     const url = request.nextUrl.clone();
     url.pathname = "/sign-in";
