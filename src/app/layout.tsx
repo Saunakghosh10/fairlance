@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { brand } from "@/brand";
 import { Figtree } from "next/font/google";
 import "./globals.css";
 
@@ -13,12 +14,16 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0a0f6e",
+  themeColor: brand.gradientFrom,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={figtree.variable}>
+    <html
+      lang="en-IN"
+      className={figtree.variable}
+      style={{ "--brand-from": brand.gradientFrom, "--brand-to": brand.gradientTo } as React.CSSProperties}
+    >
       <body className="min-h-dvh">{children}</body>
     </html>
   );

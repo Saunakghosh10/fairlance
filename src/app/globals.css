@@ -56,7 +56,7 @@ p { text-wrap: pretty; }
 .num { font-variant-numeric: tabular-nums; }
 
 /* Header gradient from the Canva sign-in screens */
-.brand-gradient { background: linear-gradient(160deg, #0a0f6e 0%, #1e258f 100%); }
+.brand-gradient { background: linear-gradient(160deg, var(--brand-from, #0a0f6e) 0%, var(--brand-to, #1e258f) 100%); }
 
 /* one visible focus ring everywhere */
 :focus-visible {

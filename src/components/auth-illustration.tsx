@@ -1,8 +1,8 @@
 // Flat vector scene for the auth header: a camera in front of a paid bill.
 // Says "photography + money" in one picture, in the brand navy.
-export function AuthIllustration({ className = "" }: { className?: string }) {
+export function AuthIllustration({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <svg viewBox="0 0 240 150" className={className} role="img" aria-label="A camera in front of a paid bill">
+    <svg viewBox="0 0 240 150" className={className} style={style} role="img" aria-label="A camera in front of a paid bill">
       {/* bill */}
       <g transform="rotate(-6 166 70)">
         <rect x="128" y="14" width="86" height="108" rx="8" fill="#ffffff" />
