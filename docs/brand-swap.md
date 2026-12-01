@@ -12,3 +12,13 @@ Everything brand-related is read from one file: `src/brand.ts`.
 
 No other file needs to change. The sign-in/sign-up layout itself is in
 `src/app/(auth)/auth-shell.tsx` if the Canva screens need a different arrangement.
+
+## Phone app icons
+
+The home-screen icons are PNG files drawn from the logo, so they don't update by themselves.
+After setting `appIcon` in `src/brand.ts` (a square logo, SVG or PNG, at least 512 px), run:
+
+    node scripts/make-icons.mjs
+
+That rewrites `public/icons/*`, `src/app/icon.png` and `src/app/apple-icon.png`. Commit them.
+Phones that already installed the app pick up the new icon after reinstalling it.
