@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useMemo, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { Button } from "@/components/button";
 import { setVacantDatesAction } from "../actions";
 
@@ -17,11 +17,9 @@ export function VacantCalendar({ gearId, initial, today }: { gearId: string; ini
 
   const base = new Date(today + "T00:00:00");
   const first = new Date(base.getFullYear(), base.getMonth() + offset, 1);
-  const days = useMemo(() => {
-    const lead = (first.getDay() + 6) % 7;
-    const n = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
-    return [...Array(lead).fill(null), ...Array.from({ length: n }, (_, i) => new Date(first.getFullYear(), first.getMonth(), i + 1))];
-  }, [first.getFullYear(), first.getMonth()]); // eslint-disable-line react-hooks/exhaustive-deps
+  const lead = (first.getDay() + 6) % 7;
+  const n = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  const days: (Date | null)[] = [...Array(lead).fill(null), ...Array.from({ length: n }, (_, i) => new Date(first.getFullYear(), first.getMonth(), i + 1))];
 
   const dirty = sel.size !== saved.size || [...sel].some((d) => !saved.has(d));
   const toggle = (d: string) => {
