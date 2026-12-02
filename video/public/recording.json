@@ -1,0 +1,44 @@
+{
+  "width": 390,
+  "height": 844,
+  "events": [
+    {
+      "name": "dashboard",
+      "t": 922
+    },
+    {
+      "name": "scroll-money",
+      "t": 3739
+    },
+    {
+      "name": "click-project",
+      "t": 9428,
+      "x": 195,
+      "y": 359.390625
+    },
+    {
+      "name": "project",
+      "t": 11202
+    },
+    {
+      "name": "click-make",
+      "t": 16059,
+      "x": 301.7421875,
+      "y": 454.5
+    },
+    {
+      "name": "ready",
+      "t": 16916
+    },
+    {
+      "name": "whatsapp",
+      "t": 17835,
+      "x": 272,
+      "y": 510.5
+    },
+    {
+      "name": "end",
+      "t": 20437
+    }
+  ]
+}

@@ -6,7 +6,9 @@ const PUBLIC_PATHS = ["/sign-in", "/sign-up", "/auth/callback"];
 // Keeps the Supabase session fresh and sends signed-out visitors to /sign-in.
 // Pages still check the user themselves (requireUser); this is only the fast path.
 export async function proxy(request: NextRequest) {
-  const isPublic = PUBLIC_PATHS.some((p) => request.nextUrl.pathname.startsWith(p));
+  const { pathname } = request.nextUrl;
+  // "/" is the public landing page; everything else under it stays private.
+  const isPublic = pathname === "/" || PUBLIC_PATHS.some((p) => pathname.startsWith(p));
   let response = NextResponse.next({ request });
   let signedIn: boolean;
 
@@ -27,7 +29,13 @@ export async function proxy(request: NextRequest) {
     signedIn = request.cookies.has("fl_mock_session");
   }
 
-  if (!signedIn && !isPublic && request.nextUrl.pathname.startsWith("/api/")) {
+  // Signed-in users skip the landing page and land in the app, as before.
+  if (signedIn && pathname === "/") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/dashboard";
+    return NextResponse.redirect(url);
+  }
+  if (!signedIn && !isPublic && pathname.startsWith("/api/")) {
     return NextResponse.json({ error: "Sign in first." }, { status: 401 });
   }
   if (!signedIn && !isPublic) {
@@ -40,5 +48,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|api/mock-files|favicon.ico|manifest.webmanifest|sw.js|offline.html|.*\\.(?:svg|png|jpg|jpeg|webp|ico)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|api/mock-files|favicon.ico|manifest.webmanifest|sw.js|offline.html|robots.txt|.*\\.(?:svg|png|jpg|jpeg|webp|ico|mp4|webm)$).*)"],
 };

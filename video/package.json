@@ -1,0 +1,25 @@
+{
+  "name": "fairlance-demo-video",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render:mp4": "remotion render FairlanceDemo out/demo.mp4 --codec=h264 --crf=22",
+    "render:webm": "remotion render FairlanceDemo out/demo.webm --codec=vp9 --crf=34",
+    "still": "remotion still FairlanceDemo out/poster.png --frame=450",
+    "record": "node record.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.542",
+    "@remotion/google-fonts": "4.0.542",
+    "@remotion/transitions": "4.0.542",
+    "culori": "^4.0.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.542"
+  },
+  "devDependencies": {
+    "@types/culori": "^4.0.0",
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}
